@@ -7,10 +7,6 @@ import { Loan } from "@/types";
 
 export const PAGE_SIZE = 20;
 
-/**
- * Paginated loan list using the on-chain getLoans(offset, limit) function.
- * Keeps RPC response sizes bounded regardless of total loan count.
- */
 export function usePagedLoans() {
   const [page, setPage] = useState(0);
 

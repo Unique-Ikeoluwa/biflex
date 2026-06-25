@@ -9,7 +9,7 @@ export interface Loan {
   borrower:       `0x${string}`;
   principal:      bigint;
   collateral:     bigint;
-  apr:            bigint;   // basis points
+  apr:            bigint;   
   totalRepayable: bigint;
   amountRepaid:   bigint;
   startTime:      bigint;

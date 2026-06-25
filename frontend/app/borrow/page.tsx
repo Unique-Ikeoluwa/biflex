@@ -36,21 +36,20 @@ export default function BorrowPage() {
   const { repay, isRepaying, isRepaySuccess, liquidate, isLiquidating, isLiquidateSuccess } =
     useRepaymentManager();
 
-  // Form state
   const [principal,   setPrincipal]   = useState("");
   const [collateral,  setCollateral]  = useState("");
-  const [duration,    setDuration]    = useState(DURATION_OPTIONS[2].value); // 30 days default
+  const [duration,    setDuration]    = useState(DURATION_OPTIONS[2].value); 
   const [repayLoan,   setRepayLoan]   = useState<Loan | null>(null);
   const [repayAmount, setRepayAmount] = useState("");
 
-  // Derived repay modal values
+  
   const repayRemainingWei = repayLoan
     ? repayLoan.totalRepayable - repayLoan.amountRepaid
     : 0n;
   const repayMaxEth   = formatEther(repayRemainingWei);
   const repayOverpaying = !!repayAmount && Number(repayAmount) > Number(repayMaxEth);
 
-  // Pool liquidity check
+  
   const { data: availableLiquidity } = useReadContract({
     address:      CONTRACT_ADDRESSES.lenderPool,
     abi:          LENDER_POOL_ABI,
@@ -60,12 +59,12 @@ export default function BorrowPage() {
   const insufficientLiquidity =
     !!principal && Number(principal) > 0 && poolLiquidity < parseEther(principal);
 
-  // Live score preview
+  
   const { data: previewRaw } = useScorePreview(collateral, principal);
   const previewScore = previewRaw ? Number(previewRaw[0]) : null;
   const previewApr   = previewRaw ? Number(previewRaw[1]) : null;
 
-  // Collateral ratio display
+  
   const colRatio =
     principal && collateral && Number(principal) > 0
       ? ((Number(collateral) / Number(principal)) * 100).toFixed(0)
@@ -73,7 +72,7 @@ export default function BorrowPage() {
 
   const colRatioOk = colRatio ? Number(colRatio) >= 110 : false;
 
-  // Estimated interest
+  
   const estInterest =
     principal && previewApr && duration
       ? (Number(principal) * (previewApr / 10000) * (duration / (365 * 86400))).toFixed(6)
@@ -96,14 +95,14 @@ export default function BorrowPage() {
   function handleRepay(loan: Loan) {
     setRepayLoan(loan);
     const remaining = loan.totalRepayable - loan.amountRepaid;
-    // Full 18-decimal precision so the input always shows the exact amount owed
+    
     setRepayAmount(formatEther(remaining));
   }
 
   function handleRepaySubmit() {
     if (!repayLoan || !repayAmount) return;
-    // If the user hasn't changed the pre-filled value, send the exact bigint
-    // (avoids float parsing errors leaving a dust remainder that keeps the loan Active)
+    
+    
     const wei = repayAmount === repayMaxEth
       ? repayRemainingWei
       : parseEther(repayAmount as `${number}`);

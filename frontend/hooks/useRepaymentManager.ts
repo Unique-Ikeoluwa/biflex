@@ -10,8 +10,6 @@ import { CONTRACT_ADDRESSES, REPAYMENT_MANAGER_ABI } from "@/lib/contracts";
 export function useRepaymentManager() {
   const rmAddr = CONTRACT_ADDRESSES.repaymentManager;
 
-  // ── Write: repay ───────────────────────────────────────────────────────────
-
   const {
     writeContract: writeRepay,
     data:          repayTxHash,
@@ -32,8 +30,6 @@ export function useRepaymentManager() {
     });
   }
 
-  // ── Write: liquidate ───────────────────────────────────────────────────────
-
   const {
     writeContract: writeLiquidate,
     data:          liquidateTxHash,
@@ -52,8 +48,6 @@ export function useRepaymentManager() {
       args:         [loanId],
     });
   }
-
-  // ── Read: remaining ────────────────────────────────────────────────────────
 
   function useRemaining(loanId: bigint | undefined) {
     return useReadContract({

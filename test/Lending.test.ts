@@ -40,7 +40,7 @@ describe("BiFlex P2P Lending", () => {
 
   beforeEach(deploy);
 
-  // ── LenderPool ─────────────────────────────────────────────────────────────
+  
 
   describe("LenderPool", () => {
     it("accepts deposits and tracks deposited amount", async () => {
@@ -76,11 +76,11 @@ describe("BiFlex P2P Lending", () => {
     });
   });
 
-  // ── Credit scoring ─────────────────────────────────────────────────────────
+  
 
   describe("Credit scoring", () => {
     it("gives a new borrower base score + collateral bonus", async () => {
-      // New borrower: base 50, no history bonus, 200 % collateral → +15
+      
       const score = await loanFactory.computeCreditScore(
         borrower.address,
         E("2"),
@@ -105,7 +105,7 @@ describe("BiFlex P2P Lending", () => {
     });
   });
 
-  // ── LoanFactory ────────────────────────────────────────────────────────────
+  
 
   describe("LoanFactory", () => {
     beforeEach(async () => {
@@ -121,18 +121,18 @@ describe("BiFlex P2P Lending", () => {
       const gasUsed = receipt!.gasUsed * receipt!.gasPrice;
       const borrowerAfter = await ethers.provider.getBalance(borrower.address);
 
-      // borrower spent 2 ETH collateral + gas but received 1 ETH loan
+      
       expect(borrowerAfter).to.be.closeTo(
         borrowerBefore - E("2") + E("1") - gasUsed,
-        E("0.001") // small tolerance for gas estimation
+        E("0.001") 
       );
 
       const loan = await loanFactory.getLoan(0);
-      expect(loan.status).to.equal(0n); // Active
+      expect(loan.status).to.equal(0n); 
       expect(loan.principal).to.equal(E("1"));
       expect(loan.collateral).to.equal(E("2"));
 
-      // Escrow should hold the collateral
+      
       const escrowBal = await ethers.provider.getBalance(loan.escrow);
       expect(escrowBal).to.equal(E("2"));
     });
@@ -170,7 +170,7 @@ describe("BiFlex P2P Lending", () => {
     });
   });
 
-  // ── Repayment flow ─────────────────────────────────────────────────────────
+  
 
   describe("Repayment flow", () => {
     let totalRepayable: bigint;
@@ -188,17 +188,17 @@ describe("BiFlex P2P Lending", () => {
       const escrowBefore = await ethers.provider.getBalance(
         (await loanFactory.getLoan(0)).escrow
       );
-      expect(escrowBefore).to.equal(E("2")); // collateral locked
+      expect(escrowBefore).to.equal(E("2")); 
 
       await repaymentManager
         .connect(borrower)
         .repay(0, { value: totalRepayable });
 
       const loan = await loanFactory.getLoan(0);
-      expect(loan.status).to.equal(1n); // Repaid
+      expect(loan.status).to.equal(1n); 
       expect(loan.amountRepaid).to.equal(totalRepayable);
 
-      // Collateral returned — escrow is empty
+      
       const escrowAfter = await ethers.provider.getBalance(loan.escrow);
       expect(escrowAfter).to.equal(0n);
     });
@@ -213,9 +213,9 @@ describe("BiFlex P2P Lending", () => {
       const gasUsed = receipt!.gasUsed * receipt!.gasPrice;
       const after  = await ethers.provider.getBalance(borrower.address);
 
-      // Net change = -(totalRepayable) + collateral_returned - gasUsed
-      // Borrower spends exactly totalRepayable (excess refunded) and receives 2 ETH collateral back.
-      const netChange = after - before + gasUsed; // positive = gained
+      
+      
+      const netChange = after - before + gasUsed; 
       expect(netChange).to.equal(loan.collateral - loan.totalRepayable);
     });
 
@@ -224,13 +224,13 @@ describe("BiFlex P2P Lending", () => {
       await repaymentManager.connect(borrower).repay(0, { value: half });
 
       let loan = await loanFactory.getLoan(0);
-      expect(loan.status).to.equal(0n); // still Active
+      expect(loan.status).to.equal(0n); 
       expect(loan.amountRepaid).to.equal(half);
 
-      // Pay the rest
+      
       await repaymentManager.connect(borrower).repay(0, { value: totalRepayable - half });
       loan = await loanFactory.getLoan(0);
-      expect(loan.status).to.equal(1n); // Repaid
+      expect(loan.status).to.equal(1n); 
     });
 
     it("distributes interest to lenders on repayment", async () => {
@@ -240,34 +240,34 @@ describe("BiFlex P2P Lending", () => {
     });
 
     it("distributes interest on each partial payment — no liquidity trap", async () => {
-      // Partial payment should immediately update lender rewards (fix for flaw 1).
+      
       const half = totalRepayable / 2n;
       await repaymentManager.connect(borrower).repay(0, { value: half });
 
       const reward = await lenderPool.pendingReward(lender.address);
       expect(reward).to.be.greaterThan(0n);
 
-      // Pool should have received the principal portion back, freeing liquidity.
+      
       const poolBal = await ethers.provider.getBalance(await lenderPool.getAddress());
-      expect(poolBal).to.be.greaterThan(E("9")); // 10 - 1 (loan) + ~0.5 (partial return)
+      expect(poolBal).to.be.greaterThan(E("9")); 
     });
 
     it("late depositor does not free-ride on previously distributed interest", async () => {
-      // Pay first half while only lender is in the pool.
+      
       const half = totalRepayable / 2n;
       await repaymentManager.connect(borrower).repay(0, { value: half });
 
-      // lender2 joins AFTER the first payment has already been distributed.
+      
       await lenderPool.connect(lender2).deposit({ value: E("10") });
 
-      // Pay second half — both lenders now share this interest 50/50.
+      
       await repaymentManager.connect(borrower).repay(0, { value: totalRepayable - half });
 
       const reward1 = await lenderPool.pendingReward(lender.address);
       const reward2 = await lenderPool.pendingReward(lender2.address);
 
-      // lender1 earned 100 % of payment-1 interest + 50 % of payment-2 interest.
-      // lender2 earned only 50 % of payment-2 interest.
+      
+      
       expect(reward1).to.be.greaterThan(reward2);
     });
 
@@ -285,7 +285,7 @@ describe("BiFlex P2P Lending", () => {
     });
   });
 
-  // ── Liquidation ────────────────────────────────────────────────────────────
+  
 
   describe("Liquidation", () => {
     beforeEach(async () => {
@@ -304,12 +304,12 @@ describe("BiFlex P2P Lending", () => {
       await repaymentManager.connect(anyone).liquidate(0);
 
       const loan = await loanFactory.getLoan(0);
-      expect(loan.status).to.equal(2n); // Defaulted
+      expect(loan.status).to.equal(2n); 
 
       const poolAfter = await ethers.provider.getBalance(
         await lenderPool.getAddress()
       );
-      // Pool should have received the 2 ETH collateral (minus the 1 ETH that was loaned)
+      
       expect(poolAfter).to.be.greaterThan(poolBefore);
     });
 
@@ -338,11 +338,11 @@ describe("BiFlex P2P Lending", () => {
     });
   });
 
-  // ── Interest accrual across multiple lenders ───────────────────────────────
+  
 
   describe("Multi-lender interest distribution", () => {
     it("splits interest proportionally between two lenders", async () => {
-      // Lender1 deposits 3 ETH, Lender2 deposits 1 ETH  → 75 % / 25 % split
+      
       await lenderPool.connect(lender).deposit({ value: E("3") });
       await lenderPool.connect(lender2).deposit({ value: E("1") });
 
@@ -358,7 +358,7 @@ describe("BiFlex P2P Lending", () => {
       const reward1 = await lenderPool.pendingReward(lender.address);
       const reward2 = await lenderPool.pendingReward(lender2.address);
 
-      // reward1 should be roughly 3× reward2
+      
       expect(reward1).to.be.closeTo(reward2 * 3n, E("0.0001"));
     });
   });

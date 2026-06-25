@@ -14,7 +14,7 @@ export function useLenderPool() {
   const { address } = useAccount();
   const poolAddr = CONTRACT_ADDRESSES.lenderPool;
 
-  // ── Stats ──────────────────────────────────────────────────────────────────
+  
 
   const { data: statsRaw, refetch: refetchStats } = useReadContract({
     address: poolAddr,
@@ -31,7 +31,7 @@ export function useLenderPool() {
       }
     : undefined;
 
-  // ── Per-lender ─────────────────────────────────────────────────────────────
+  
 
   const { data: myDeposit, refetch: refetchDeposit } = useReadContract({
     address:      poolAddr,
@@ -49,7 +49,7 @@ export function useLenderPool() {
     query:        { enabled: !!address },
   });
 
-  // ── Write: deposit ─────────────────────────────────────────────────────────
+  
 
   const { writeContract: writeDeposit, data: depositTxHash, isPending: isDepositing } =
     useWriteContract();
@@ -66,7 +66,7 @@ export function useLenderPool() {
     });
   }
 
-  // ── Write: withdraw ────────────────────────────────────────────────────────
+  
 
   const { writeContract: writeWithdraw, data: withdrawTxHash, isPending: isWithdrawing } =
     useWriteContract();
@@ -83,7 +83,7 @@ export function useLenderPool() {
     });
   }
 
-  // ── Write: claimRewards ────────────────────────────────────────────────────
+  
 
   const { writeContract: writeClaim, data: claimTxHash, isPending: isClaiming } =
     useWriteContract();
@@ -99,7 +99,7 @@ export function useLenderPool() {
     });
   }
 
-  // ── Refetch helper (call after tx success) ────────────────────────────────
+  
 
   function refetch() {
     refetchStats();
@@ -111,19 +111,19 @@ export function useLenderPool() {
     stats,
     myDeposit:  myDeposit  ?? 0n,
     myRewards:  myRewards  ?? 0n,
-    // Deposit
+    
     deposit,
     isDepositing:        isDepositing || isDepositConfirming,
     isDepositSuccess,
-    // Withdraw
+    
     withdraw,
     isWithdrawing:       isWithdrawing || isWithdrawConfirming,
     isWithdrawSuccess,
-    // Claim
+    
     claimRewards,
     isClaiming:          isClaiming || isClaimConfirming,
     isClaimSuccess,
-    // Misc
+    
     refetch,
   };
 }

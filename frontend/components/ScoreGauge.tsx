@@ -5,7 +5,7 @@ import { riskColor, riskLabel, formatApr } from "@/lib/utils";
 
 interface ScoreGaugeProps {
   score: number;
-  apr?:  number; // bps
+  apr?:  number; 
   size?: "sm" | "md" | "lg";
 }
 
@@ -19,7 +19,7 @@ export function ScoreGauge({ score, apr, size = "md" }: ScoreGaugeProps) {
   const cy     = r + stroke;
   const svgSize = (r + stroke) * 2;
 
-  // Draw only 240° of the circle (from 150° to 390°)
+  
   const circumference = 2 * Math.PI * r;
   const arc           = (circumference * 240) / 360;
   const progress      = (score / 100) * arc;

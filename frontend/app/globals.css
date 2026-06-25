@@ -4,15 +4,11 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
 
-/* ── Base ─────────────────────────────────────────────────────────────────── */
-
 * { box-sizing: border-box; }
 
 html { transition: background-color 0.3s ease, color 0.3s ease; }
 
 html, body { margin: 0; padding: 0; font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-
-/* ── Dark mode (default) ──────────────────────────────────────────────────── */
 
 .dark body {
   background-color: #070d1a;
@@ -20,13 +16,10 @@ html, body { margin: 0; padding: 0; font-family: "Inter", system-ui, sans-serif;
   color-scheme: dark;
 }
 
-/* ── Light mode body — textured background with brand glow ───────────────── */
-
 html:not(.dark) body {
   color: #0f172a;
   color-scheme: light;
 
-  /* Base + dot grid + brand radial at top */
   background-color: #f4f6ff;
   background-image:
     radial-gradient(ellipse 75% 45% at 50% -2%, rgba(99,102,241,0.14) 0%, transparent 65%),
@@ -35,20 +28,16 @@ html:not(.dark) body {
   background-attachment: fixed;
 }
 
-/* ── Light-mode: navy backgrounds ─────────────────────────────────────────── */
-
 html:not(.dark) .bg-navy-900    { background-color: transparent !important; }
 html:not(.dark) .bg-navy-700    { background-color: rgba(255,255,255,0.60) !important; }
 html:not(.dark) .bg-navy-600    { background-color: rgba(255,255,255,0.40) !important; }
 
-/* Main page background area (body) */
 html:not(.dark) .bg-navy-900\/80 {
   background-color: rgba(244,246,255,0.88) !important;
   backdrop-filter: blur(16px);
   border-bottom-color: rgba(99,102,241,0.14) !important;
 }
 
-/* Cards and panels — frosted glass on the textured bg */
 html:not(.dark) .bg-navy-800 {
   background-color: rgba(255,255,255,0.92) !important;
   box-shadow: 0 1px 3px rgba(99,102,241,0.06), 0 6px 20px rgba(15,23,42,0.07);
@@ -65,8 +54,6 @@ html:not(.dark) .bg-navy-800\/80 {
   box-shadow: 0 4px 24px rgba(15,23,42,0.10);
 }
 
-/* ── Light-mode: subtle fills → visible slate tones ──────────────────────── */
-
 html:not(.dark) .bg-white\/4              { background-color: rgba(99,102,241,0.05) !important; }
 html:not(.dark) .bg-white\/5              { background-color: rgba(15,23,42,0.05)   !important; }
 html:not(.dark) .bg-white\/10             { background-color: rgba(15,23,42,0.08)   !important; }
@@ -75,16 +62,12 @@ html:not(.dark) .hover\:bg-white\/5:hover  { background-color: rgba(99,102,241,0
 html:not(.dark) .hover\:bg-white\/10:hover { background-color: rgba(15,23,42,0.08)   !important; }
 html:not(.dark) .hover\:bg-white\/15:hover { background-color: rgba(15,23,42,0.10)   !important; }
 
-/* ── Light-mode: text ─────────────────────────────────────────────────────── */
-
 html:not(.dark) .text-white              { color: #0f172a !important; }
 html:not(.dark) .text-gray-400           { color: #475569 !important; }
 html:not(.dark) .text-gray-500           { color: #64748b !important; }
 html:not(.dark) .text-gray-600           { color: #94a3b8 !important; }
 html:not(.dark) .text-gray-700           { color: #64748b !important; }
 html:not(.dark) .hover\:text-white:hover { color: #0f172a !important; }
-
-/* ── Light-mode: borders → slate / brand-tinted ──────────────────────────── */
 
 html:not(.dark) .border-white\/5           { border-color: rgba(99,102,241,0.10) !important; }
 html:not(.dark) .border-white\/8           { border-color: rgba(99,102,241,0.13) !important; }
@@ -93,17 +76,11 @@ html:not(.dark) .border-white\/15          { border-color: rgba(15,23,42,0.15)  
 html:not(.dark) .border-white\/30          { border-color: rgba(15,23,42,0.24)   !important; }
 html:not(.dark) .hover\:border-white\/30:hover { border-color: rgba(99,102,241,0.30) !important; }
 
-/* ── Light-mode: hero gradient ────────────────────────────────────────────── */
-
 html:not(.dark) .bg-hero-gradient {
   background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,0.16) 0%, transparent 70%);
 }
 
-/* ── Light-mode: placeholder ──────────────────────────────────────────────── */
-
 html:not(.dark) .placeholder-gray-600::placeholder { color: #94a3b8; }
-
-/* ── Scrollbars ───────────────────────────────────────────────────────────── */
 
 ::-webkit-scrollbar { width: 6px; }
 
@@ -115,11 +92,7 @@ html:not(.dark) ::-webkit-scrollbar-track       { background: #eef2ff; }
 html:not(.dark) ::-webkit-scrollbar-thumb       { background: rgba(99,102,241,0.30); border-radius: 3px; }
 html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.50); }
 
-/* ── RainbowKit ───────────────────────────────────────────────────────────── */
-
 [data-rk] { --rk-radii-modal: 20px; }
-
-/* ── Tailwind custom utilities ────────────────────────────────────────────── */
 
 @layer utilities {
   .bg-white\/4  { background-color: rgba(255,255,255,0.04); }

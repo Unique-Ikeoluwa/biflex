@@ -28,7 +28,7 @@ export default function LendPage() {
   const [withdrawAmt, setWithdrawAmt] = useState("");
   const [tab,         setTab]         = useState<"deposit" | "withdraw">("deposit");
 
-  // Refetch after any successful transaction
+  
   useEffect(() => {
     if (isDepositSuccess || isWithdrawSuccess || isClaimSuccess) refetch();
   }, [isDepositSuccess, isWithdrawSuccess, isClaimSuccess]);

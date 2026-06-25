@@ -29,7 +29,6 @@ export default function LoansPage() {
 
   if (isLiquidateSuccess) refetch();
 
-  // Counts and filtering are applied to the loaded page.
   const filtered = loans.filter((loan) => {
     switch (filter) {
       case "active":    return loan.status === LoanStatus.Active && !isOverdue(loan.deadline);

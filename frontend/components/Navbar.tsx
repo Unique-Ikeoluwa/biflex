@@ -35,7 +35,6 @@ export function Navbar() {
               className="h-14 w-auto"
             />
           ) : (
-            /* SSR placeholder — same size, invisible */
             <div className="h-14 w-28" aria-hidden="true" />
           )}
         </Link>

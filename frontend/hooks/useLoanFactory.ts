@@ -14,7 +14,7 @@ export function useLoanFactory() {
   const { address } = useAccount();
   const factoryAddr = CONTRACT_ADDRESSES.loanFactory;
 
-  // ── Global loan list ───────────────────────────────────────────────────────
+  
 
   const { data: allLoansRaw, refetch: refetchAll } = useReadContract({
     address:      factoryAddr,
@@ -30,7 +30,7 @@ export function useLoanFactory() {
     functionName: "loanCount",
   });
 
-  // ── Per-borrower data ──────────────────────────────────────────────────────
+  
 
   const { data: borrowerLoanIds, refetch: refetchBorrowerIds } = useReadContract({
     address:      factoryAddr,
@@ -50,12 +50,12 @@ export function useLoanFactory() {
 
   const borrowerProfile: BorrowerProfile | undefined = borrowerProfileRaw as BorrowerProfile | undefined;
 
-  // Filter allLoans to only this borrower's loans
+  
   const myLoans: Loan[] = allLoans.filter(
     (l) => address && l.borrower.toLowerCase() === address.toLowerCase()
   );
 
-  // ── Score preview (reactive to inputs) ────────────────────────────────────
+  
 
   function useScorePreview(collateralEth: string, principalEth: string) {
     const enabled =
@@ -76,7 +76,7 @@ export function useLoanFactory() {
     });
   }
 
-  // ── Write: requestLoan ─────────────────────────────────────────────────────
+  
 
   const {
     writeContract: writeRequest,
@@ -110,14 +110,14 @@ export function useLoanFactory() {
     loanCount:      loanCount ?? 0n,
     borrowerLoanIds: borrowerLoanIds ?? [],
     borrowerProfile,
-    // Score
+    
     useScorePreview,
-    // Request loan
+    
     requestLoan,
     isRequesting:        isRequesting || isRequestConfirming,
     isRequestSuccess,
     requestError,
-    // Refetch
+    
     refetch,
   };
 }
